@@ -1,0 +1,23 @@
+# 後端核心
+fastapi==0.115.6
+uvicorn[standard]==0.34.0
+python-multipart==0.0.20
+
+# 資料庫
+SQLAlchemy==2.0.36
+psycopg2-binary==2.9.10
+
+# 資料驗證（程式使用 Pydantic v2 語法：from_attributes / str | None）
+pydantic==2.10.4
+
+# 認證
+python-jose[cryptography]==3.3.0
+passlib==1.7.4
+bcrypt==4.0.1          # 注意：不可升到 4.1+，passlib 1.7.4 會噴 __about__ 錯誤
+
+# LLM 呼叫與設定
+requests==2.32.3
+python-dotenv==1.0.1
+
+# 壓力測試用（選用，不跑 locust 可移除）
+# locust==2.32.4

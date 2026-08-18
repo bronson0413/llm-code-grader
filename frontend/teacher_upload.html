@@ -1,0 +1,596 @@
+<!DOCTYPE html>
+<html lang="zh-TW" data-theme="light">
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>上傳程式題目（教師端）</title>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&display=swap" rel="stylesheet">
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" rel="stylesheet">
+    <style>
+        :root {
+            --primary-color: #6366f1;
+            --primary-dark: #4f46e5;
+            --secondary-color: #06b6d4;
+            --success-color: #10b981;
+            --warning-color: #f59e0b;
+            --danger-color: #ef4444;
+            --bg-light: #f8fafc;
+            --bg-dark: #0f172a;
+            --card-light: #ffffff;
+            --card-dark: #1e293b;
+            --text-light: #1e293b;
+            --text-dark: #f1f5f9;
+            --text-muted-light: #64748b;
+            --text-muted-dark: #94a3b8;
+            --border-light: #e2e8f0;
+            --border-dark: #334155;
+            --shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.1), 0 2px 4px -1px rgba(0, 0, 0, 0.06);
+            --shadow-lg: 0 10px 15px -3px rgba(0, 0, 0, 0.1), 0 4px 6px -2px rgba(0, 0, 0, 0.05);
+            --shadow-xl: 0 20px 25px -5px rgba(0, 0, 0, 0.1), 0 10px 10px -5px rgba(0, 0, 0, 0.04);
+        }
+
+        * {
+            box-sizing: border-box;
+            transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+        }
+
+        body {
+            font-family: 'Inter', sans-serif;
+            background: linear-gradient(135deg, var(--bg-light) 0%, #e2e8f0 100%);
+            color: var(--text-light);
+            min-height: 100vh;
+            line-height: 1.6;
+        }
+
+        [data-theme="dark"] body {
+            background: linear-gradient(135deg, var(--bg-dark) 0%, #1e293b 100%);
+            color: var(--text-dark);
+        }
+
+        .navbar {
+            background: rgba(255,255,255,0.95);
+            backdrop-filter: blur(20px);
+            border-bottom: 1px solid var(--border-light);
+            box-shadow: var(--shadow);
+            padding: 1rem 2rem;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+        }
+
+        [data-theme="dark"] .navbar {
+            background: rgba(30,41,59,0.95);
+            border-bottom-color: var(--border-dark);
+        }
+
+        .navbar .logo {
+            font-weight: 700;
+            font-size: 1.5rem;
+            background: linear-gradient(135deg, var(--primary-color), var(--secondary-color));
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+            color: transparent;
+            letter-spacing: 1px;
+            display: inline-block;
+        }
+
+        [data-theme="dark"] .navbar .logo {
+            background: linear-gradient(135deg, #a5b4fc, #67e8f9);
+        }
+
+        .navbar .nav-links a {
+            color: var(--primary-color);
+            text-decoration: none;
+            margin-left: 20px;
+            padding: 0.75rem 1rem;
+            border-radius: 0.5rem;
+            font-weight: 600;
+            transition: background 0.2s, color 0.2s;
+            position: relative;
+        }
+
+        .navbar .nav-links a.active, .navbar .nav-links a:hover {
+            background: var(--primary-color);
+            color: #fff;
+        }
+
+        [data-theme="dark"] .navbar .nav-links a {
+            color: #a5b4fc;
+        }
+        [data-theme="dark"] .navbar .nav-links a.active, [data-theme="dark"] .navbar .nav-links a:hover {
+            background: #a5b4fc;
+            color: #1e293b;
+        }
+
+        .main-container {
+            padding: 3rem 0;
+            min-height: calc(100vh - 200px);
+            max-width: 1000px;
+            margin: 0 auto;
+        }
+
+        .page-header {
+            text-align: center;
+            margin-bottom: 3rem;
+        }
+
+        .page-title {
+            font-size: 2.5rem;
+            font-weight: 700;
+            background: none;
+            color: #3797ec;
+            letter-spacing: 1px;
+            display: inline-block;
+            border-radius: 1rem;
+            padding: 1rem 2rem;
+            animation: fadeIn 0.5s ease-out;
+        }
+
+        [data-theme="dark"] .page-title {
+            background: none;
+            color: #3797ec;
+            text-shadow: 0 2px 12px rgba(0,0,0,0.25);
+        }
+
+        .card {
+            background: var(--card-light);
+            border-radius: 1.5rem;
+            box-shadow: var(--shadow-xl);
+            border: 1px solid var(--border-light);
+            overflow: hidden;
+            margin-bottom: 2rem;
+            padding: 2.5rem 2rem;
+            animation: slideUp 0.6s ease-out;
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(20px);}
+            to { opacity: 1; transform: translateY(0);}
+        }
+        @keyframes slideUp {
+            from { opacity: 0; transform: translateY(40px);}
+            to { opacity: 1; transform: translateY(0);}
+        }
+
+        .data-table {
+            width: 100%;
+            border-collapse: collapse;
+            margin-top: 20px;
+            border-radius: 1rem;
+            overflow: hidden;
+            box-shadow: var(--shadow);
+        }
+
+        .data-table th, .data-table td {
+            border-bottom: 1px solid var(--border-light);
+            padding: 1.25rem 1rem;
+            text-align: center;
+            vertical-align: middle;
+        }
+
+        [data-theme="dark"] .data-table th, [data-theme="dark"] .data-table td {
+            border-color: var(--border-dark);
+        }
+
+        .data-table th {
+            background: linear-gradient(135deg, rgba(99, 102, 241, 0.1), rgba(6, 182, 212, 0.1));
+            color: var(--primary-color);
+            font-weight: 600;
+            font-size: 1rem;
+            position: relative;
+        }
+        [data-theme="dark"] .data-table th {
+            background: var(--card-dark);
+            color: var(--text-muted-dark);
+        }
+
+        .data-table tr:nth-child(even) {
+            background-color: #f9f9f9;
+        }
+        [data-theme="dark"] .data-table tr:nth-child(even) {
+            background: #273549;
+        }
+
+        .data-table tr:hover {
+            background-color: #f1f1f1;
+        }
+        [data-theme="dark"] .data-table tr:hover {
+            background: #334155;
+        }
+
+        .data-table a {
+            color: var(--primary-color);
+            text-decoration: none;
+            cursor: pointer;
+        }
+        .data-table a:hover {
+            color: #0056b3;
+            text-decoration: underline;
+        }
+
+        button {
+            background: var(--primary-color);
+            color: white;
+            border: none;
+            padding: 0.75rem 1.25rem;
+            font-size: 1rem;
+            border-radius: 0.75rem;
+            cursor: pointer;
+            font-weight: 600;
+            transition: background 0.2s, transform 0.2s;
+            box-shadow: var(--shadow);
+        }
+        button:hover {
+            background: var(--secondary-color);
+            transform: translateY(-2px) scale(1.05);
+        }
+        #uploadForm button {
+            background: var(--success-color);
+            display: block;
+            margin: 20px auto 0;
+        }
+        #uploadForm button:hover {
+            background: #218838;
+        }
+
+        .form-group {
+            margin-bottom: 20px;
+        }
+
+        label {
+            font-weight: bold;
+            display: block;
+            margin-bottom: 8px;
+        }
+
+        textarea, input[type="text"], input[type="email"], input[type="password"], select {
+            width: calc(100% - 22px);
+            padding: 10px;
+            border: 1px solid #ccc;
+            border-radius: 4px;
+            box-sizing: border-box;
+        }
+        textarea { resize: vertical; }
+
+        input[type="file"] {
+            margin-top: 10px;
+        }
+
+        /* 歷史作業紀錄表格標題區塊仿 progress-header */
+        .history-table-header {
+            background: linear-gradient(135deg, var(--primary-color), var(--secondary-color));
+            color: #fff;
+            padding: 2rem 2rem 1.2rem 2rem;
+            border-radius: 1.5rem 1.5rem 0 0;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            position: relative;
+            overflow: hidden;
+            margin-bottom: 0;
+            box-shadow: var(--shadow);
+            animation: fadeIn 0.5s ease-out;
+        }
+        .history-table-header::before {
+            content: '';
+            position: absolute;
+            top: -50%;
+            right: -50%;
+            width: 200%;
+            height: 200%;
+            background: radial-gradient(circle, rgba(255,255,255,0.1) 0%, transparent 70%);
+            animation: shimmer 3s infinite;
+            z-index: 0;
+        }
+        @keyframes shimmer {
+            0% { transform: rotate(0deg); }
+            100% { transform: rotate(360deg); }
+        }
+        .history-table-header .header-row {
+            width: 100%;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            gap: 0.5rem;
+            position: relative;
+            z-index: 1;
+        }
+        .history-table-header .header-cell {
+            flex: 1 1 0;
+            text-align: left;
+            font-size: 1.15rem;
+            font-weight: 700;
+            color: #fff;
+            letter-spacing: 1px;
+            padding: 0 0.5rem;
+            user-select: none;
+        }
+        @media (max-width: 900px) {
+            .history-table-header {
+                padding: 1.2rem 0.7rem 0.7rem 0.7rem;
+                flex-direction: column;
+                gap: 0.5rem;
+            }
+            .history-table-header .header-row {
+                flex-direction: row;
+                gap: 0.2rem;
+            }
+            .history-table-header .header-cell {
+                font-size: 1rem;
+                padding: 0 0.2rem;
+            }
+        }
+        @media (max-width: 600px) {
+            .history-table-header {
+                padding: 0.7rem 0.3rem 0.5rem 0.3rem;
+                flex-direction: column;
+                gap: 0.3rem;
+            }
+            .history-table-header .header-row {
+                flex-direction: row;
+                gap: 0.1rem;
+            }
+            .history-table-header .header-cell {
+                font-size: 0.95rem;
+                padding: 0 0.1rem;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="navbar">
+        <div class="logo"><i class="fas fa-graduation-cap me-2"></i>教師系統</div>
+        <div class="nav-links">
+            <a href="classmember.html" id="nav-classmember">課程成員管理</a>
+            <a href="#history" id="tab-history">歷史作業紀錄</a>
+            <a href="#upload" id="tab-upload">作業發布</a>
+            <a href="#" id="logout">登出</a>
+        </div>
+    </div>
+
+    <div class="main-container">
+        <div id="history-container" class="card" style="display:block;">
+            <div class="page-header">
+                <h1 class="page-title">歷史作業紀錄</h1>
+            </div>
+            <div class="history-table-header">
+                <div class="header-row">
+                    <div class="header-cell">項次</div>
+                    <div class="header-cell">名稱</div>
+                    <div class="header-cell">發布時間</div>
+                </div>
+            </div>
+            <table class="data-table">
+                <!-- 移除 thead，tbody 直接顯示資料 -->
+                <tbody id="history-list"></tbody>
+            </table>
+        </div>
+
+        <div id="upload-container" class="card" style="display:none;">
+            <div class="page-header">
+                <h1 class="page-title">上傳程式題目（教師端）</h1>
+            </div>
+            <form id="uploadForm">
+                <div class="form-group">
+                    <label for="title">題目名稱：</label>
+                    <input type="text" id="title" name="title" required />
+                </div>
+                <div class="form-group">
+                    <label for="description">題目內容：</label>
+                    <textarea id="description" name="description" rows="6" placeholder="請輸入題目內容..."></textarea>
+                </div>
+                <div class="form-group">
+                    <label for="sample-solution">標準答案（可輸入或上傳）：</label>
+                    <textarea id="sample-solution" name="sample_solution" rows="6" placeholder="可以貼上標準解答..."></textarea>
+                    <input type="file" id="solution-file" name="solution_file" accept=".py,.cpp,.java,.txt" />
+                </div>
+                <div class="form-group">
+                    <label for="test_input"><strong>測資輸入：</strong></label><br>
+                    <small>📌 每一行代表一筆測資（輸入多行時請分別換行），請依學生程式的 input 數量與順序逐行輸入</small><br>
+                    <textarea name="test_input" rows="6" cols="50" required></textarea><br>
+                </div>
+                <div class="form-group">
+                    <br><label for="answer_output"><strong>測資預期輸出：</strong></label><br>
+                    <small>📌 每一行代表一筆輸出，請與測資輸入行數對應</small><br>
+                    <textarea name="answer_output" rows="6" cols="50" required></textarea>
+                </div>
+                <div class="form-group">
+                    <label for="hint">提示字詞：</label>
+                    <input type="text" id="hint" name="hint" placeholder="請輸入提示字詞..." />
+                </div>
+                <div class="form-group">
+                    <label for="pdf-file">題目檔案（PDF 選填）：</label>
+                    <input type="file" id="pdf-file" name="pdf_file" accept=".pdf" />
+                </div>
+                <button type="button" onclick="uploadProblem()">提交題目</button>
+            </form>
+        </div>
+    </div>
+
+    <script>
+        const backendURL = "";
+        const token = localStorage.getItem("token");
+
+        // uploadProblem 函式保留
+        async function uploadProblem() {
+            const form = document.getElementById("uploadForm");
+            const formData = new FormData(form);
+
+            if (!formData.get("title").trim() || !formData.get("description").trim()) {
+                alert("請填寫題目名稱與內容！");
+                return;
+            }
+            try {
+                const res = await fetch(`${backendURL}/upload_problem`, {
+                    method: "POST",
+                    headers: {
+                        'Authorization': `Bearer ${token}`
+                    },
+                    body: formData
+                });
+
+                const data = await res.json();
+                if (res.ok) {
+                    alert("題目上傳成功！");
+                    form.reset();
+                    // 如果希望上傳後自動跳到歷史紀錄，可以取消註解下一行並調整
+                    // showTab('history-container', document.getElementById('tab-history'));
+                    // fetchHistory(); // 或直接刷新歷史紀錄
+                } else {
+                    alert("上傳失敗：" + (data.detail || "未知錯誤"));
+                }
+            } catch (error) {
+                alert("上傳過程中發生錯誤：" + error.message);
+                console.error("Upload error:", error);
+            }
+        }
+
+        // fetchHistory 函式保留
+        async function fetchHistory() {
+            try {
+                const res = await fetch(`${backendURL}/assignment_history`, {
+                    headers: { Authorization: `Bearer ${token}` }
+                });
+
+                if (!res.ok) {
+                    const errorData = await res.json().catch(() => ({}));
+                    console.error(`HTTP 錯誤：${res.status} - ${res.statusText}`, errorData);
+                    throw new Error(`API 請求失敗: ${errorData.detail || res.statusText}`);
+                }
+
+                const data = await res.json();
+                const list = document.getElementById("history-list");
+                list.innerHTML = '';
+
+                if (data && Array.isArray(data.items)) {
+                    if (data.items.length === 0) {
+                        list.innerHTML = '<tr><td colspan="3">目前尚無作業紀錄。</td></tr>';
+                    } else {
+                        list.innerHTML = data.items.map((item, index) => {
+                            // 轉換成台灣時間 (UTC+8)
+                            const date = new Date(item.created_at);
+                            date.setHours(date.getHours() + 8);
+                            const twTime = date.toLocaleString('zh-TW', { hour12: false });
+                            return `
+                                <tr>
+                                    <td>${index + 1}</td>
+                                    <td><a href="assignment_detail.html?problem_id=${item.id}">${item.title}</a></td>
+                                    <td>${twTime}</td>
+                                </tr>
+                            `;
+                        }).join("");
+                    }
+                } else {
+                    console.error("數據格式錯誤：", data);
+                    list.innerHTML = '<tr><td colspan="3">載入失敗，數據格式不正確。</td></tr>';
+                }
+            } catch (error) {
+                console.error("無法載入歷史作業紀錄：", error);
+                const list = document.getElementById("history-list");
+                list.innerHTML = `<tr><td colspan="3">載入失敗: ${error.message}</td></tr>`;
+            }
+        }
+        
+        // 頁籤切換邏輯 (簡化版)
+        const historyContainer = document.getElementById('history-container');
+        const uploadContainer = document.getElementById('upload-container');
+        const tabHistory = document.getElementById('tab-history');
+        const tabUpload = document.getElementById('tab-upload');
+        // 導航到其他頁面的連結
+        const navClassMember = document.getElementById('nav-classmember');
+
+
+        function showTab(tabToShow, activeLink) {
+            // 隱藏所有頁內容器
+            historyContainer.style.display = 'none';
+            uploadContainer.style.display = 'none';
+            // 移除所有頁內連結的 active class
+            tabHistory.classList.remove('active');
+            tabUpload.classList.remove('active');
+            // 移除導航到其他頁面連結的 active class (除非當前就是那個頁面)
+            if (navClassMember && !navClassMember.href.endsWith(window.location.pathname.split('/').pop())) {
+                 navClassMember.classList.remove('active');
+            }
+
+
+            // 顯示目標容器和設定 active class
+            if (tabToShow) tabToShow.style.display = '';
+            if (activeLink) activeLink.classList.add('active');
+        }
+
+
+        document.addEventListener('DOMContentLoaded', function() {
+            if (!token) {
+                alert("請先登入！");
+                window.location.href = 'login.html';
+                return;
+            }
+
+            // 處理 URL hash 以顯示對應的 tab
+            const hash = window.location.hash;
+            if (hash === '#upload') {
+                showTab(uploadContainer, tabUpload);
+            } else { // 預設顯示歷史紀錄
+                showTab(historyContainer, tabHistory);
+                fetchHistory();
+            }
+
+            // 頁內頁籤點擊事件
+            tabHistory.addEventListener('click', function(e) {
+                e.preventDefault();
+                window.location.hash = 'history'; // 更新 hash
+                showTab(historyContainer, this);
+                fetchHistory();
+            });
+
+            tabUpload.addEventListener('click', function(e) {
+                e.preventDefault();
+                window.location.hash = 'upload'; // 更新 hash
+                showTab(uploadContainer, this);
+            });
+            
+            // 登出邏輯
+            document.getElementById('logout').addEventListener('click', function(e) {
+                e.preventDefault();
+                localStorage.removeItem('token');
+                alert('您已成功登出！');
+                window.location.href = 'login.html';
+            });
+        });
+    </script>
+    <!-- 懸浮按鈕 -->
+    <a href="assignment_mark.html" id="floating-btn" title="作業批改">
+        <i class="fas fa-users"></i>
+    </a>
+    <style>
+        #floating-btn {
+            position: fixed;
+            left: 32px;
+            bottom: 32px;
+            width: 56px;
+            height: 56px;
+            background: linear-gradient(135deg, var(--primary-color), var(--secondary-color));
+            color: #fff;
+            border-radius: 50%;
+            box-shadow: var(--shadow-lg);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 2rem;
+            z-index: 2000;
+            cursor: pointer;
+            transition: background 0.2s, transform 0.2s;
+            text-decoration: none;
+        }
+        #floating-btn:hover {
+            background: var(--secondary-color);
+            transform: scale(1.08);
+            color: #fff;
+        }
+    </style>
+</body>
+</html>

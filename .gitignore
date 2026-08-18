@@ -1,0 +1,48 @@
+# 環境變數與金鑰 —— 絕對不要進版控
+.env
+*.key
+
+# Python
+venv/
+.venv/
+__pycache__/
+*.py[cod]
+*.egg-info/
+
+# Node / Next.js（university-code-evaluation 前端）
+node_modules/
+.next/
+out/
+
+# 編譯與執行暫存
+*.exe
+*.out
+*.class
+tmp/
+temp/
+
+# 壓力測試輸出
+run*_stats.csv
+run*_stats_history.csv
+run*_failures.csv
+run*_exceptions.csv
+
+# 作業系統
+.DS_Store
+Thumbs.db
+desktop.ini
+
+# 本機備份（架設過程留下的原始檔，不需要進版控）
+*.original-backup
+*.original-backup/
+frontend.original-backup/
+
+# PostgreSQL 免安裝版的下載暫存
+pgtemp/
+pgextract/
+
+# 其他同學的作業提交（資料夾以學號命名，屬個資，不得公開）
+# 用萬用字元擋掉 EX 下的所有子資料夾，之後新增的學號也會自動被擋
+EX/*/
+# 但保留測資與題目本身
+!EX/data/
