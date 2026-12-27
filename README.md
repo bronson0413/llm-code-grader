@@ -91,6 +91,19 @@ and how to improve it — without sending any student code to a third-party clou
 | 前端 | 原生 HTML/CSS/JS（另有一版 Next.js + Tailwind 在 `university-code-evaluation/`） |
 | 壓力測試 | Locust |
 
+## 目錄
+
+| 路徑 | 內容 |
+|------|------|
+| `main.py` | FastAPI 後端（API、編譯執行、LLM 評分） |
+| `seed.py` | 建立示範教師、學生帳號與一題範例題目 |
+| `frontend/` | 原生 HTML/CSS/JS 前端 |
+| `EX/` | 範例題目：題目 PDF、標準答案、評分提示詞、公開與隱藏測資 |
+| `examples/submissions/` | 測試評分用的學生程式範例（UVa 10922、498 等） |
+| `tests/load/` | Locust 壓力測試腳本 |
+| `scripts/` | 開發用小工具（產生測試帳號的 bcrypt 雜湊） |
+| `*.ps1` | Windows 上安裝與啟動 PostgreSQL 的腳本，用法見 `SETUP.md` |
+
 ## 主要功能
 
 **學生端**
